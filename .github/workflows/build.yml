@@ -1,0 +1,16 @@
+name: Build Marlin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -U platformio
+      - run: platformio run -e STM32F103RE_creality
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-ender3pro
+          path: .pio/build/STM32F103RE_creality/*.bin
